@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Menu — Overflow Coffee</title>
-<meta name="description" content="See what's pouring at Overflow Coffee — coffee, non-coffee drinks, loose-leaf tea, ice cream, and pastries at our neighborhood coffee shop in Multnomah Village, Portland.">
+<title>Menu | Overflow Coffee</title>
+<meta name="description" content="See what's pouring at Overflow Coffee: coffee, non-coffee drinks, loose-leaf tea, ice cream, and pastries at our neighborhood coffee shop in Multnomah Village, Portland.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -130,7 +130,7 @@
   color:var(--ink);
   opacity:.6;
   font-style:italic;
-  white-space:nowrap;
+  text-align:right;
 }
 
 /* Featured lattes */
@@ -197,6 +197,9 @@
   font-size:14.5px;
 }
 .ofc-menu-item + .ofc-menu-item{border-top:1px solid var(--ofc-rule);}
+.ofc-menu-item{justify-content:space-between;}
+.ofc-price{font-family:'Poppins', sans-serif; font-weight:700; color:var(--oxblood); font-variant-numeric:tabular-nums; margin-left:auto; padding-left:12px;}
+.ofc-sub-note{font-size:13px; color:var(--ink); opacity:.7; margin:14px 0 0;}
 .ofc-menu-item .ofc-tag{
   font-family:'Poppins', sans-serif;
   font-weight:600;
@@ -308,6 +311,8 @@
 }
 
 @media (max-width:700px){
+  .ofc-section-head{flex-wrap:wrap;}
+  .ofc-section-note{text-align:left; white-space:normal;}
   .ofc-feature-grid{grid-template-columns:1fr;}
   .ofc-list-grid{grid-template-columns:1fr;}
   .ofc-subcols{grid-template-columns:1fr;gap:28px;}
@@ -352,15 +357,23 @@
     <div class="ofc-feature-grid">
       <div class="ofc-feature-card">
         <span class="ofc-kind ofc-seasonal">Seasonal</span>
-        <span class="ofc-name">Pumpkin Spice</span>
-        <span class="ofc-desc">Pumpkin, maple &amp; warm fall spices</span>
-        <span class="ofc-addon">+ Pumpkin Cold Foam</span>
+        <span class="ofc-name">Winter Sprig</span>
+        <span class="ofc-desc">Maple, fresh rosemary &amp; sea salt</span>
       </div>
       <div class="ofc-feature-card">
         <span class="ofc-kind ofc-seasonal">Seasonal</span>
-        <span class="ofc-name">Apple Pie</span>
-        <span class="ofc-desc">Warm apple, brown sugar, baking spices</span>
-        <span class="ofc-addon">+ Brown Sugar Cold Foam</span>
+        <span class="ofc-name">Noggy or Nice</span>
+        <span class="ofc-desc">Creamy eggnog with a dusting of nutmeg</span>
+      </div>
+      <div class="ofc-feature-card">
+        <span class="ofc-kind ofc-seasonal">Seasonal</span>
+        <span class="ofc-name">Peppermint Bark Mocha</span>
+        <span class="ofc-desc">Dark chocolate peppermint sauce</span>
+      </div>
+      <div class="ofc-feature-card">
+        <span class="ofc-kind ofc-seasonal">Seasonal</span>
+        <span class="ofc-name">Mistletoe Matcha</span>
+        <span class="ofc-desc">Matcha with a frosty peppermint finish</span>
       </div>
       <div class="ofc-feature-card">
         <span class="ofc-kind ofc-signature">Signature</span>
@@ -373,6 +386,7 @@
         <span class="ofc-desc">Vanilla, cardamom &amp; cinnamon</span>
       </div>
     </div>
+    <p class="ofc-sub-note">Cold foam add-on: salted, eggnog, or brown sugar.</p>
   </section>
 
   <section>
@@ -381,17 +395,18 @@
         <span class="ofc-sec-icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7H14V13C14 15.2 12.2 17 10 17H8C5.8 17 4 15.2 4 13V7Z"/><path d="M14 8H15.5C16.6 8 17.5 8.9 17.5 10C17.5 11.1 16.6 12 15.5 12H14"/></svg></span>
         <p class="ofc-script-title">coffee</p>
       </div>
+      <span class="ofc-section-note">prices shown for smallest size</span>
     </div>
     <div class="ofc-list-grid">
-      <div class="ofc-menu-item">Drip</div>
-      <div class="ofc-menu-item">Cappuccino <span class="ofc-tag">one size</span></div>
-      <div class="ofc-menu-item">Espresso <span class="ofc-tag">one size</span></div>
-      <div class="ofc-menu-item">Latte</div>
-      <div class="ofc-menu-item">Americano</div>
-      <div class="ofc-menu-item">Mocha</div>
-      <div class="ofc-menu-item">Cortado <span class="ofc-tag">one size</span></div>
-      <div class="ofc-menu-item">Cold Brew</div>
-      <div class="ofc-menu-item">Macchiato <span class="ofc-tag">one size</span></div>
+      <div class="ofc-menu-item"><span>Drip</span><span class="ofc-price">3.75</span></div>
+      <div class="ofc-menu-item"><span>Cappuccino <span class="ofc-tag">one size</span></span><span class="ofc-price">5.25</span></div>
+      <div class="ofc-menu-item"><span>Americano</span><span class="ofc-price">4.00</span></div>
+      <div class="ofc-menu-item"><span>Cortado <span class="ofc-tag">one size</span></span><span class="ofc-price">5.00</span></div>
+      <div class="ofc-menu-item"><span>Latte</span><span class="ofc-price">5.50</span></div>
+      <div class="ofc-menu-item"><span>Macchiato <span class="ofc-tag">one size</span></span><span class="ofc-price">4.25</span></div>
+      <div class="ofc-menu-item"><span>Mocha</span><span class="ofc-price">5.75</span></div>
+      <div class="ofc-menu-item"><span>Espresso <span class="ofc-tag">one size</span></span><span class="ofc-price">4.00</span></div>
+      <div class="ofc-menu-item"><span>Cold Brew</span><span class="ofc-price">6.00</span></div>
     </div>
   </section>
 
@@ -406,22 +421,22 @@
       <div>
         <h3>Non-Coffee</h3>
         <div class="ofc-list-grid ofc-single">
-          <div class="ofc-menu-item">Matcha Latte</div>
-          <div class="ofc-menu-item">Chai Latte</div>
-          <div class="ofc-menu-item">London Fog</div>
-          <div class="ofc-menu-item">Hot Chocolate</div>
-          <div class="ofc-menu-item">Kids Steamer</div>
+          <div class="ofc-menu-item"><span>Matcha Latte</span><span class="ofc-price">6.00</span></div>
+          <div class="ofc-menu-item"><span>Chai Latte</span><span class="ofc-price">5.50</span></div>
+          <div class="ofc-menu-item"><span>London Fog</span><span class="ofc-price">5.25</span></div>
+          <div class="ofc-menu-item"><span>Hot Chocolate</span><span class="ofc-price">4.00</span></div>
+          <div class="ofc-menu-item"><span>Kids Steamer</span><span class="ofc-price">4.00</span></div>
         </div>
       </div>
       <div>
         <h3>Loose-Leaf</h3>
         <div class="ofc-list-grid ofc-single">
-          <div class="ofc-menu-item">Any Tea</div>
-          <div class="ofc-menu-item">English Breakfast</div>
-          <div class="ofc-menu-item">Earl Grey</div>
-          <div class="ofc-menu-item">Sencha</div>
-          <div class="ofc-menu-item">Peppermint <span class="ofc-tag">caffeine-free</span></div>
-          <div class="ofc-menu-item">Lavender Honey <span class="ofc-tag">caffeine-free</span></div>
+          <div class="ofc-menu-item"><span>All Teas Start At</span><span class="ofc-price">3.75</span></div>
+          <div class="ofc-menu-item"><span>English Breakfast <span class="ofc-tag">black</span></span></div>
+          <div class="ofc-menu-item"><span>Earl Grey <span class="ofc-tag">black</span></span></div>
+          <div class="ofc-menu-item"><span>Sencha <span class="ofc-tag">green</span></span></div>
+          <div class="ofc-menu-item"><span>Northwest Mint <span class="ofc-tag">herbal</span></span></div>
+          <div class="ofc-menu-item"><span>Lavender Honey Spice <span class="ofc-tag">herbal</span></span></div>
         </div>
       </div>
     </div>
@@ -433,16 +448,16 @@
         <span class="ofc-sec-icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3C10 3 15 9.5 15 13A5 5 0 0 1 5 13C5 9.5 10 3 10 3Z"/></svg></span>
         <p class="ofc-script-title">flavors</p>
       </div>
-      <span class="ofc-section-note">add to any drink</span>
+      <span class="ofc-section-note">add to any drink, +$0.25 to $1.00 (varies by size)</span>
     </div>
     <div class="ofc-chip-row">
       <span class="label-tag">Vanilla</span>
-      <span class="label-tag">Honey</span>
-      <span class="label-tag">Maple</span>
       <span class="label-tag">Cardamom</span>
-      <span class="label-tag">Lavender</span>
       <span class="label-tag">Caramel</span>
+      <span class="label-tag">Honey</span>
+      <span class="label-tag">Lavender</span>
       <span class="label-tag">Sugar-Free Vanilla</span>
+      <span class="label-tag">Maple</span>
     </div>
   </section>
 
@@ -460,6 +475,7 @@
         <div class="ofc-pill-wrap"><span class="ofc-pill">8oz</span><span class="ofc-pill">12oz</span><span class="ofc-pill">16oz</span></div>
         <p class="ofc-fine">Iced</p>
         <div class="ofc-pill-wrap"><span class="ofc-pill">12oz</span><span class="ofc-pill">16oz</span><span class="ofc-pill">24oz</span></div>
+        <p class="ofc-fine">Double shot in 16oz. Iced 24oz has a quad shot.</p>
       </div>
       <div>
         <h3>Milks</h3>
@@ -474,10 +490,10 @@
       <div>
         <h3>Add-Ons</h3>
         <div class="ofc-pill-wrap">
-          <span class="ofc-pill">Collagen Crush</span>
-          <span class="ofc-pill">Chagaccino</span>
-          <span class="ofc-pill">Cold Foam</span>
-          <span class="ofc-pill">Extra Shot</span>
+          <span class="ofc-pill">Collagen Crush 2.00</span>
+          <span class="ofc-pill">Chagaccino 2.00</span>
+          <span class="ofc-pill">Cold Foam 1.00</span>
+          <span class="ofc-pill">Extra Shot 0.75</span>
         </div>
       </div>
     </div>
@@ -495,10 +511,10 @@
         <div>
           <h3>Ice Cream</h3>
           <div class="ofc-list-grid ofc-single">
-            <div class="ofc-menu-item">Single Scoop</div>
-            <div class="ofc-menu-item">Double Scoop</div>
-            <div class="ofc-menu-item">Affogato</div>
-            <div class="ofc-menu-item">Matchagato</div>
+            <div class="ofc-menu-item"><span>Single Scoop</span><span class="ofc-price">4.50</span></div>
+            <div class="ofc-menu-item"><span>Double Scoop</span><span class="ofc-price">6.50</span></div>
+            <div class="ofc-menu-item"><span>Affogato</span><span class="ofc-price">7.00</span></div>
+            <div class="ofc-menu-item"><span>Matchagato</span><span class="ofc-price">7.50</span></div>
           </div>
         </div>
         <div>
@@ -517,7 +533,7 @@
 
 <section class="closing">
   <h2>Overflow</h2>
-  <p>We're open every day — stop by and see us. Follow along for the latest.</p>
+  <p>We're open every day. Stop by and see us. Follow along for the latest.</p>
   <a class="btn-primary" href="https://www.instagram.com/overflowcoffee.pdx">Follow @overflowcoffee.pdx</a>
 </section>
 
@@ -527,6 +543,7 @@
   <div style="display:flex; justify-content:center; gap:28px; flex-wrap:wrap; margin-bottom:18px; font-weight:600;">
     <a href="https://www.instagram.com/overflowcoffee.pdx/" target="_blank" rel="noopener">Instagram Photos →</a>
     <a href="https://share.google/ycdQS09h32Iznpn1c" target="_blank" rel="noopener">Google Reviews →</a>
+    <a href="https://app.squareup.com/gift/MLFPP970GWED6/order" target="_blank" rel="noopener">Gift Cards →</a>
   </div>
   &copy; Overflow Coffee &middot; Multnomah Village, Portland &middot; <a href="https://www.instagram.com/overflowcoffee.pdx">@overflowcoffee.pdx</a>
 </footer>
