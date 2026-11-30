@@ -34,7 +34,7 @@
     <p class="sub">There's a seat waiting for you.</p>
     <div id="openNow" style="display:inline-flex; align-items:center; gap:10px; margin-top:22px; background:var(--cream); color:var(--ink); padding:10px 20px; border-radius:999px; font-family:'Poppins', sans-serif; font-weight:600; font-size:0.95rem;">
       <span id="openDot" style="width:11px; height:11px; border-radius:50%; background:#999; display:inline-block;"></span>
-      <span id="openText">Open every day · 7:30am–3pm</span>
+      <span id="openText">Open every day · 7:30am–4pm</span>
     </div>
   </div>
 </section>
@@ -48,7 +48,7 @@
     <div style="background:#fff; border-radius:20px; padding:34px 28px; text-align:center; box-shadow:0 15px 35px rgba(0,0,0,0.06);">
       <div style="width:72px; height:72px; border-radius:50%; background:var(--oxblood); display:flex; align-items:center; justify-content:center; margin:0 auto 14px;"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></div>
       <div style="font-family:'Poppins', sans-serif; font-size:0.75rem; text-transform:uppercase; letter-spacing:2px; opacity:0.6; margin-bottom:6px;">Open Every Day</div>
-      <div style="font-size:1.8rem; font-weight:700; font-family:'Poppins', sans-serif; color:var(--oxblood); line-height:1.1; margin-bottom:20px;">7:30 AM to 3:00 PM</div>
+      <div style="font-size:1.8rem; font-weight:700; font-family:'Poppins', sans-serif; color:var(--oxblood); line-height:1.1; margin-bottom:20px;">7:30 AM to 4:00 PM</div>
       <div id="weekChips" style="display:flex; flex-wrap:wrap; justify-content:center; gap:8px;">
         <span class="dayChip" data-d="1">Mon</span><span class="dayChip" data-d="2">Tue</span><span class="dayChip" data-d="3">Wed</span><span class="dayChip" data-d="4">Thu</span><span class="dayChip" data-d="5">Fri</span><span class="dayChip" data-d="6">Sat</span><span class="dayChip" data-d="0">Sun</span>
       </div>
@@ -102,7 +102,7 @@
     <div style="background:#fff; border-radius:20px; padding:34px 28px; text-align:center; box-shadow:0 15px 35px rgba(0,0,0,0.06);">
       <div style="width:60px; height:60px; border-radius:50%; background:var(--clay); display:flex; align-items:center; justify-content:center; margin:0 auto 14px;"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg></div>
       <div style="font-family:'Poppins', sans-serif; font-weight:700; color:var(--oxblood); margin-bottom:4px;">Open daily</div>
-      <div style="font-size:0.95rem; opacity:0.8; line-height:1.5;">Every day, 7:30am to 3pm.</div>
+      <div style="font-size:0.95rem; opacity:0.8; line-height:1.5;">Every day, 7:30am to 4pm.</div>
     </div>
   </div>
 </section>
@@ -156,6 +156,7 @@
   <div style="display:flex; justify-content:center; gap:28px; flex-wrap:wrap; margin-bottom:18px; font-weight:600;">
     <a href="https://www.instagram.com/overflowcoffee.pdx/" target="_blank" rel="noopener">Instagram Photos →</a>
     <a href="https://share.google/ycdQS09h32Iznpn1c" target="_blank" rel="noopener">Google Reviews →</a>
+    <a href="https://app.squareup.com/gift/MLFPP970GWED6/order" target="_blank" rel="noopener">Gift Cards →</a>
   </div>
   Overflow Coffee · Multnomah Village, Portland, OR · Founded by Kynzey Martini · 2026
 </footer>
@@ -171,9 +172,9 @@
       var mins = (parseInt(o.hour,10) % 24) * 60 + parseInt(o.minute,10);
       var days = {Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6};
       var today = days[o.weekday];
-      var open = mins >= 450 && mins < 900;
+      var open = mins >= 450 && mins < 960;
       var dot = document.getElementById('openDot'), txt = document.getElementById('openText');
-      if (open) { dot.style.background = '#3c9a4f'; txt.textContent = 'Open now, until 3pm'; }
+      if (open) { dot.style.background = '#3c9a4f'; txt.textContent = 'Open now, until 4pm'; }
       else if (mins < 450) { dot.style.background = '#c9a227'; txt.textContent = 'Opening today at 7:30am'; }
       else { dot.style.background = '#b3453d'; txt.textContent = 'Closed for today · back tomorrow at 7:30am'; }
       document.querySelectorAll('.dayChip').forEach(function(c){
