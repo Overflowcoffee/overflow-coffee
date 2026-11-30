@@ -1,0 +1,680 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Overflow Barista Training</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Dancing+Script:wght@600;700&display=swap">
+<style>
+:root{
+  --bg:#F7F3EC; --paper:#FFFAF0; --sand:#EEE5D4; --line:#E0D5C0;
+  --ink:#2B2118; --muted:#5E5045;
+  --ox:#742733; --ox-ink:#F7F3EC; --olive:#6F7446; --yellow:#F1D56D; --clay:#DF906D;
+  --accent-text:#742733; --script:#742733; --good:#4E6B2E; --bad:#9B2C2C;
+  --sans:'Nourd','Outfit','Helvetica Neue',Arial,sans-serif;
+  --script-font:'Dancing Script','Brush Script MT',cursive;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#1C1411; --paper:#261B17; --sand:#31241F; --line:#3E2E27;
+    --ink:#F3EBDD; --muted:#C9B9A6;
+    --ox:#8E3342; --olive:#9AA46B; --clay:#E6A283;
+    --accent-text:#F1D56D; --script:#F1D56D; --good:#9AC46B; --bad:#E58A8A;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;padding-inline:16px}
+a{color:var(--accent-text)}
+img{max-width:100%}
+:focus-visible{outline:3px solid var(--clay);outline-offset:2px;border-radius:4px}
+.wrap{max-width:980px;margin-inline:auto}
+
+.hero{background:#742733;color:#F7F3EC;margin-inline:-16px}
+.hero-in{padding:40px 16px 36px;display:grid;gap:14px;justify-items:start}
+.hero-logo{width:220px;height:auto}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#F1D56D}
+.hero h1{margin:0;font-size:clamp(28px,4.4vw,44px);line-height:1.15;max-width:22ch}
+.hero p{margin:0;font-size:18px;color:#EEE5D4;max-width:58ch}
+.hero-stripes{height:56px;background:linear-gradient(#F7F3EC,#F7F3EC) 0 0/100% 6px no-repeat,linear-gradient(#742733,#742733) 0 6px/100% 10px no-repeat,repeating-linear-gradient(90deg,#6F7446 0 40px,#F7F3EC 40px 80px)}
+
+nav.toc{position:sticky;top:0;z-index:5;background:var(--bg);border-block:1px solid var(--line);margin-inline:-16px;padding:10px 16px}
+nav.toc ul{list-style:none;margin:0 auto;padding:0;display:flex;gap:8px;overflow-x:auto;max-width:980px;scrollbar-width:none}
+nav.toc a{display:flex;gap:6px;align-items:center;white-space:nowrap;text-decoration:none;font-size:14px;font-weight:600;color:var(--ink);padding:6px 14px;border-radius:999px;border:1.5px solid var(--line)}
+nav.toc a:hover{border-color:var(--ox)}
+nav.toc a.on{background:var(--ox);border-color:var(--ox);color:var(--ox-ink)}
+nav.toc a .tick{display:none;color:var(--good);font-weight:700}
+nav.toc a.done .tick{display:inline}
+nav.toc a.on .tick{color:#F1D56D}
+
+.progress-wrap{padding:22px 0 0}
+.bar{height:12px;background:var(--sand);border-radius:999px;overflow:hidden;border:1px solid var(--line)}
+.bar span{display:block;height:100%;width:0;background:var(--olive);transition:width .3s}
+.progress-label{font-size:14px;font-weight:600;color:var(--muted);margin:6px 0 0}
+
+section{padding-block:52px 8px;scroll-margin-top:64px}
+.sec-head{display:grid;gap:2px;margin-bottom:18px}
+.num{font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--olive)}
+.script{font-family:var(--script-font);font-weight:700;color:var(--script);font-size:clamp(38px,6vw,52px);line-height:1;margin:0}
+h2{margin:0;font-size:26px;line-height:1.2;padding-bottom:8px;border-bottom:3px solid var(--clay);justify-self:start}
+h3{margin:0 0 6px;font-size:19px;line-height:1.3}
+p{margin:0 0 14px;max-width:68ch}
+.muted{color:var(--muted)}
+.lede{font-size:18px}
+
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px;margin-bottom:18px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.card ul,.card ol{margin:0;padding-left:20px}
+.card li{margin-bottom:5px}
+.card p:last-child{margin-bottom:0}
+
+.steps{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:10px;counter-reset:s}
+.steps li{counter-increment:s;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px 14px 60px;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:16px;top:13px;width:30px;height:30px;border-radius:50%;background:var(--yellow);color:#2B2118;font-weight:700;font-size:15px;display:grid;place-items:center}
+.steps li strong{display:block}
+
+.why{border-left:4px solid var(--olive);background:var(--sand);border-radius:0 12px 12px 0;padding:12px 16px;margin:0 0 18px;max-width:72ch}
+.why b{color:var(--olive)}
+.band{background:var(--ox);color:var(--ox-ink);border-radius:18px;padding:20px clamp(18px,4vw,32px);margin:0 0 18px}
+.band .label{display:block;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#F1D56D;font-weight:700}
+.band p{margin:4px 0 0;font-size:19px;font-weight:600}
+
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--paper);margin-bottom:18px}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:none}
+th{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700}
+td:first-child{font-weight:700;white-space:nowrap}
+
+.term{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:0 0 18px;padding:0;list-style:none}
+.term li{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:15px;color:var(--muted)}
+.term li b{display:block;color:var(--ink);font-size:16px}
+
+.quiz{background:var(--paper);border:2px solid var(--line);border-radius:18px;padding:20px;margin:6px 0 18px}
+.quiz h3{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.quiz .score{font-size:14px;color:var(--muted);font-weight:600}
+.q{border-top:1px dashed var(--line);padding-top:14px;margin-top:14px}
+.q p{font-weight:600;margin-bottom:8px}
+.opts{display:grid;gap:8px}
+.opts button{font:inherit;font-size:16px;text-align:left;padding:10px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.opts button:hover:not([disabled]){border-color:var(--ox)}
+.opts button.right{border-color:var(--good);background:color-mix(in srgb,var(--good) 14%,var(--bg));font-weight:600}
+.opts button.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--bg))}
+.opts button[disabled]{cursor:default}
+.explain{font-size:15px;color:var(--muted);margin:8px 0 0}
+
+.done-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:8px 0 0}
+.btn{font:inherit;font-weight:600;font-size:15px;padding:9px 18px;border-radius:999px;border:1.5px solid var(--ox);background:var(--ox);color:var(--ox-ink);cursor:pointer}
+.btn.ghost{background:none;color:var(--ink);border-color:var(--line)}
+.btn.complete{background:var(--good);border-color:var(--good);color:#fff}
+
+.check{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:8px}
+.check label{display:flex;gap:12px;align-items:flex-start;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:11px 14px;cursor:pointer}
+.check input{width:20px;height:20px;accent-color:var(--ox);margin-top:3px;flex-shrink:0}
+.check input:checked + span{text-decoration:line-through;color:var(--muted)}
+
+.shift{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin-bottom:14px}
+.shift h3{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.pill{font-size:12px;font-weight:700;letter-spacing:.08em;background:var(--yellow);color:#2B2118;padding:2px 10px;border-radius:999px}
+.shift .goal{color:var(--muted);margin:0 0 12px}
+.shift .check{margin-bottom:0}
+.signoff{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:15px}
+.signoff input[type=text]{font:inherit;font-size:15px;padding:7px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:160px}
+
+footer{padding:56px 0 30px}
+footer .stripes{height:14px;margin-inline:-16px;margin-top:20px;background:repeating-linear-gradient(90deg,#6F7446 0 36px,#E5DDC8 36px 72px)}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap hero-in">
+    <img class="hero-logo" src="/logo-cream.png" alt="Overflow: Fill your cup, share the overflow">
+    <span class="eyebrow">Barista training · start here</span>
+    <h1>Never worked in a coffee shop? Perfect. Start here.</h1>
+    <p>This course takes you from zero to confident on bar. Go in order, take your time, and practice each lesson on shift with your trainer. Nobody expects you to know this yet.</p>
+  </div>
+  <div class="hero-stripes" aria-hidden="true"></div>
+</header>
+
+<nav class="toc" aria-label="Training lessons">
+  <ul id="toc">
+    <li><a href="#start">Start<span class="tick">✓</span></a></li>
+    <li><a href="#coffee101">1 · Coffee 101<span class="tick">✓</span></a></li>
+    <li><a href="#tour">2 · Bar tour<span class="tick">✓</span></a></li>
+    <li><a href="#espresso">3 · Espresso<span class="tick">✓</span></a></li>
+    <li><a href="#milk">4 · Milk<span class="tick">✓</span></a></li>
+    <li><a href="#drinks">5 · Building drinks<span class="tick">✓</span></a></li>
+    <li><a href="#tea">6 · Tea &amp; more<span class="tick">✓</span></a></li>
+    <li><a href="#guests">7 · Register &amp; guests<span class="tick">✓</span></a></li>
+    <li><a href="#clean">8 · Clean &amp; safe<span class="tick">✓</span></a></li>
+    <li><a href="#shifts">Training shifts</a></li>
+    <li><a href="#words">Words to know</a></li>
+  </ul>
+</nav>
+
+<main class="wrap">
+
+<div class="progress-wrap">
+  <div class="bar" aria-hidden="true"><span id="bar"></span></div>
+  <p class="progress-label" id="progress-label" aria-live="polite"></p>
+</div>
+
+<!-- START -->
+<section id="start" data-lesson>
+  <div class="sec-head"><span class="num">Before you begin</span><p class="script">welcome</p><h2>How this training works</h2></div>
+  <p class="lede">You'll learn in two ways: by reading a short lesson here, then by doing it on shift with your trainer. Reading alone won't make you a barista. Practice will.</p>
+  <ol class="steps">
+    <li><strong>Read one lesson at a time.</strong> Each takes about 10 minutes.</li>
+    <li><strong>Take the quiz at the end.</strong> It's just for you. Get one wrong? Read the explanation and try again later.</li>
+    <li><strong>Tap "Mark lesson complete."</strong> Your progress bar fills up. It saves on this device only.</li>
+    <li><strong>Practice on shift.</strong> Your trainer will check you off in "Training shifts." Plan on 3–5 training shifts depending on your experience.</li>
+    <li><strong>Keep the team handbook handy.</strong> Recipes, checklists and policies live at <a href="/team">overflowcoffeepdx.com/team</a>.</li>
+  </ol>
+  <div class="band"><span class="label">The one thing to remember</span><p>Guests first, then drinks. A warm hello matters more than a perfect latte.</p></div>
+  <div class="done-row"><button class="btn" data-complete="start">Mark lesson complete</button></div>
+</section>
+
+<!-- 1 COFFEE 101 -->
+<section id="coffee101" data-lesson>
+  <div class="sec-head"><span class="num">Lesson 1</span><p class="script">coffee 101</p><h2>What coffee actually is</h2></div>
+  <p class="lede">Coffee beans are the seeds of a cherry-like fruit grown on coffee trees in warm countries near the equator. The seeds are picked, processed, dried, then roasted. Roasting turns a hard green seed into the brown bean you grind and brew.</p>
+  <div class="grid2">
+    <div class="card">
+      <h3>Roast levels</h3>
+      <ul>
+        <li><strong>Light:</strong> brighter, fruitier, more acidity.</li>
+        <li><strong>Medium:</strong> balanced, sweet, caramel and chocolate notes.</li>
+        <li><strong>Dark:</strong> bold, roasty, heavier body, less acidity.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Our two daily drips</h3>
+      <ul>
+        <li><strong>Dos Manos:</strong> medium/dark. Rich and classic.</li>
+        <li><strong>Pura Vida:</strong> medium, <em>honey process</em>. Sweeter and smoother.</li>
+      </ul>
+      <p class="muted" style="margin-top:10px">"Honey process" means some of the sticky fruit is left on the seed while it dries. No honey is added, but it makes the coffee taste sweeter. <a href="https://lostandfoundcoffee.com" target="_blank" rel="noopener">Learn more about our coffee</a>.</p>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <h3>Drip vs. espresso</h3>
+      <p><strong>Drip</strong> lets hot water slowly flow through coarser grounds. It makes a big, mellow batch.</p>
+      <p><strong>Espresso</strong> forces hot water through very fine, packed grounds under pressure in about 30 seconds. It makes a small, strong, syrupy shot that's the base of most of our drinks.</p>
+    </div>
+    <div class="card">
+      <h3>Freshness matters</h3>
+      <ul>
+        <li>Whole beans stay fresh much longer than ground coffee. Only grind what you're about to use.</li>
+        <li>Keep beans sealed and away from heat and light.</li>
+        <li>Brewed drip gets bitter as it sits. Dump and rebrew rather than serve stale coffee.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="quiz" data-quiz="coffee101"></div>
+  <div class="done-row"><button class="btn" data-complete="coffee101">Mark lesson complete</button></div>
+</section>
+
+<!-- 2 BAR TOUR -->
+<section id="tour" data-lesson>
+  <div class="sec-head"><span class="num">Lesson 2</span><p class="script">bar tour</p><h2>The tools you'll use every day</h2></div>
+  <p class="lede">Ask your trainer to walk you through each of these on your first shift. Touch them, turn them on, ask questions.</p>
+  <ul class="term">
+    <li><b>Espresso machine</b>Heats water and pushes it through coffee to make shots. Ours has two group heads.</li>
+    <li><b>Group head</b>Where the portafilter locks in and water comes out to brew the shot.</li>
+    <li><b>Portafilter</b>The handle with a metal basket that holds the ground coffee.</li>
+    <li><b>Basket</b>The metal cup inside the portafilter. Double baskets hold a double shot.</li>
+    <li><b>Tamper</b>Presses the grounds flat and firm so water flows through evenly.</li>
+    <li><b>Steam wand</b>The metal arm that blasts steam to heat and foam milk.</li>
+    <li><b>Espresso grinders</b>We have two. They grind beans very fine for espresso and can be adjusted finer or coarser.</li>
+    <li><b>Batch brewer</b>Makes our drip coffee in big batches.</li>
+    <li><b>Hot water tower</b>Gives hot water for Americanos and tea.</li>
+    <li><b>KitchenAid mixer</b>Whips our cold foam.</li>
+    <li><b>Dishwasher</b>Gets run once each morning to heat up for the day.</li>
+    <li><b>Bleach bucket</b>Sanitizer water for wiping counters. Filled at open, dumped at close.</li>
+    <li><b>Grab-and-go fridge</b>Holds ready-to-sell items. Light on at open.</li>
+    <li><b>Pastry case</b>Where pastries are displayed. Fill it with gloves on.</li>
+  </ul>
+  <div class="why"><b>Pro habit:</b> clean as you go. Wipe the steam wand after every use, knock out used coffee right away, and keep your counter dry. A clean bar is a fast bar.</div>
+  <div class="quiz" data-quiz="tour"></div>
+  <div class="done-row"><button class="btn" data-complete="tour">Mark lesson complete</button></div>
+</section>
+
+<!-- 3 ESPRESSO -->
+<section id="espresso" data-lesson>
+  <div class="sec-head"><span class="num">Lesson 3</span><p class="script">espresso</p><h2>Pulling a great shot</h2></div>
+  <p class="lede">Almost every drink starts with espresso, so this is the most important skill on bar. A shot has three things you control: how much coffee goes in, how much liquid comes out, and how long it takes.</p>
+  <div class="band"><span class="label">Our target</span><p>About 2 oz of espresso in 25–30 seconds.</p></div>
+  <h3>Step by step</h3>
+  <ol class="steps">
+    <li><strong>Purge the group head.</strong> Run water for a second to rinse old grounds and stabilize the temperature.</li>
+    <li><strong>Wipe the basket dry.</strong> Water left in the basket makes the shot uneven.</li>
+    <li><strong>Grind into the portafilter.</strong> Fill the basket evenly.</li>
+    <li><strong>Level the grounds.</strong> Tap or sweep so the bed is flat, with no mounds or empty edges.</li>
+    <li><strong>Tamp straight and firm.</strong> Press level until the coffee stops compressing. Don't twist or tilt.</li>
+    <li><strong>Lock in and start right away.</strong> Hot metal starts "cooking" the coffee if it waits.</li>
+    <li><strong>Watch the shot.</strong> It should start dripping after a few seconds and flow like warm honey, golden brown.</li>
+    <li><strong>Stop at about 2 oz.</strong> Check your time. Then knock out the puck and rinse.</li>
+  </ol>
+  <h3>Dialing in: fixing the shot</h3>
+  <p>Coffee changes a little every day, so we check and adjust the grind each morning. This is called <strong>dialing in</strong>.</p>
+  <div class="tablewrap"><table>
+    <tr><th>What you see</th><th>What it means</th><th>Fix</th></tr>
+    <tr><td>Too fast (under 25 sec)</td><td>Water rushed through. Tastes sour, thin, watery.</td><td>Grind <strong>finer</strong></td></tr>
+    <tr><td>Too slow (over 30 sec)</td><td>Water got stuck. Tastes bitter, harsh, burnt.</td><td>Grind <strong>coarser</strong></td></tr>
+    <tr><td>Right on time</td><td>Sweet, balanced, syrupy.</td><td>Leave it!</td></tr>
+  </table></div>
+  <div class="why"><b>Change one thing at a time.</b> Adjust the grinder a small step, pull another shot, and check again. Big jumps make it hard to find the sweet spot.</div>
+  <div class="grid2">
+    <div class="card"><h3>How many shots?</h3><ul><li>Hot 8, 12 and 16 oz: <strong>double</strong></li><li>Iced 12 and 16 oz: <strong>double</strong></li><li>Iced 24 oz: <strong>quad</strong></li></ul></div>
+    <div class="card"><h3>Shots wait for no one</h3><p>Espresso loses its flavor within a minute or two. Pull shots right before you need them, and pour them into the drink right away.</p></div>
+  </div>
+  <div class="quiz" data-quiz="espresso"></div>
+  <div class="done-row"><button class="btn" data-complete="espresso">Mark lesson complete</button></div>
+</section>
+
+<!-- 4 MILK -->
+<section id="milk" data-lesson>
+  <div class="sec-head"><span class="num">Lesson 4</span><p class="script">milk</p><h2>Steaming milk and latte art</h2></div>
+  <p class="lede">Steaming does two jobs: it adds tiny bubbles (foam) and it heats the milk. Great steamed milk looks glossy like wet paint, with no big bubbles. Baristas call this <strong>microfoam</strong>.</p>
+  <ol class="steps">
+    <li><strong>Start cold.</strong> Use cold milk in a cold pitcher. Fill it to just below where the spout starts.</li>
+    <li><strong>Purge the wand.</strong> Blast steam for a second into a towel to clear water.</li>
+    <li><strong>Tip just under the surface.</strong> Put the wand tip barely into the milk, slightly off-center, and turn the steam on fully.</li>
+    <li><strong>Add air early.</strong> You'll hear a gentle "tss-tss" paper-tearing sound. Only do this until the milk is about 100°F (the pitcher feels close to body temperature).</li>
+    <li><strong>Sink and spin.</strong> Lower the tip slightly so the milk spins in a whirlpool. This breaks big bubbles into silky microfoam while it heats.</li>
+    <li><strong>Stop at 140–155°F.</strong> We aim for about 150°F. Turn off steam before pulling the wand out.</li>
+    <li><strong>Wipe and purge the wand.</strong> Every time, right away, so milk doesn't bake on.</li>
+    <li><strong>Tap and swirl.</strong> Tap the pitcher on the counter to pop bubbles, then swirl until it's shiny.</li>
+  </ol>
+  <div class="tablewrap"><table>
+    <tr><th>Request</th><th>Temperature</th></tr>
+    <tr><td>Standard</td><td>140–155°F, aim for about 150°F</td></tr>
+    <tr><td>Kids' temp</td><td>120–130°F (steamers, kids' hot chocolate)</td></tr>
+    <tr><td>Extra hot</td><td>Up to about 165°F. Never boil the milk.</td></tr>
+  </table></div>
+  <div class="why"><b>Why not hotter?</b> Past about 155°F milk loses its natural sweetness and starts tasting flat. Too hot also burns guests.</div>
+  <h3>Latte art: on every drink</h3>
+  <p>We put latte art on every hot milk drink. Don't stress: everyone starts with blobs. Learn these in order:</p>
+  <ol class="steps">
+    <li><strong>The heart.</strong> Pour from high to mix, then drop the pitcher close to the surface, let a white circle form, and pull through to finish.</li>
+    <li><strong>The tulip.</strong> Stacked hearts: pour a blob, stop, push a second blob into it, then pull through.</li>
+    <li><strong>The rosetta.</strong> Wiggle the pitcher side to side while backing up, then pull through the middle.</li>
+  </ol>
+  <div class="grid2">
+    <div class="card"><h3>Alternative milks</h3><p>We offer whole, oat, almond and non-fat, with no upcharge. Oat and almond foam differently than dairy, so watch closely and don't overheat them.</p></div>
+    <div class="card"><h3>Allergy alert</h3><p><strong>Almond milk is a tree nut.</strong> Always wipe and purge the wand well between milks, and use a clean pitcher for allergy orders.</p></div>
+  </div>
+  <div class="quiz" data-quiz="milk"></div>
+  <div class="done-row"><button class="btn" data-complete="milk">Mark lesson complete</button></div>
+</section>
+
+<!-- 5 DRINKS -->
+<section id="drinks" data-lesson>
+  <div class="sec-head"><span class="num">Lesson 5</span><p class="script">building drinks</p><h2>How our drinks come together</h2></div>
+  <p class="lede">Once you can pull a shot and steam milk, most of our menu is just combining the two in different amounts.</p>
+  <h3>Sizes and amounts</h3>
+  <div class="tablewrap"><table>
+    <tr><th>Size</th><th>Espresso</th><th>Most syrups &amp; sauces</th><th>Honey, caramel &amp; maple</th></tr>
+    <tr><td>8 oz <span class="muted" style="font-weight:400">hot</span></td><td>Double</td><td>0.5 oz</td><td>0.25 oz</td></tr>
+    <tr><td>12 oz <span class="muted" style="font-weight:400">hot / iced</span></td><td>Double</td><td>0.75 oz</td><td>0.5 oz</td></tr>
+    <tr><td>16 oz <span class="muted" style="font-weight:400">hot / iced</span></td><td>Double</td><td>1 oz</td><td>0.75 oz</td></tr>
+    <tr><td>24 oz <span class="muted" style="font-weight:400">iced</span></td><td>Quad</td><td>1.75 oz</td><td>1.5 oz</td></tr>
+  </table></div>
+  <p class="muted">No 24 oz hot and no 8 oz iced. Honey, caramel and maple are sweeter and thicker, so they get less.</p>
+  <h3>The basic hot latte</h3>
+  <ol class="steps">
+    <li><strong>Syrup in the cup first,</strong> if there's a flavor.</li>
+    <li><strong>Pull the shots</strong> straight into the cup, or pour them in right away. Swirl to mix with the syrup.</li>
+    <li><strong>Steam the milk</strong> while the shots pull.</li>
+    <li><strong>Pour with latte art,</strong> lid if it's to-go, and call out the drink and name.</li>
+  </ol>
+  <h3>Every drink, explained</h3>
+  <div class="tablewrap"><table>
+    <tr><th>Drink</th><th>What's in it</th></tr>
+    <tr><td>Drip</td><td>Batch-brewed coffee: Dos Manos or Pura Vida.</td></tr>
+    <tr><td>Americano</td><td>Water first, then espresso on top.</td></tr>
+    <tr><td>Latte</td><td>Espresso and steamed milk with a thin layer of microfoam.</td></tr>
+    <tr><td>Mocha</td><td>A latte with chocolate.</td></tr>
+    <tr><td>Cold Brew</td><td>Coffee steeped for 24 hours, served over ice.</td></tr>
+    <tr><td>Cappuccino</td><td>One size. Espresso with less milk and more, airier foam than a latte.</td></tr>
+    <tr><td>Cortado</td><td>One size. Espresso with about an equal amount of steamed milk.</td></tr>
+    <tr><td>Macchiato</td><td>One size. Espresso marked with a spoonful of milk foam.</td></tr>
+    <tr><td>Espresso</td><td>One size. A straight shot, served on its own.</td></tr>
+    <tr><td>Bee Sting</td><td>Signature latte with real honey and sea salt.</td></tr>
+    <tr><td>Sugar &amp; Spice</td><td>Signature latte with vanilla, cardamom and cinnamon. Same total syrup as any flavored latte, split evenly between vanilla and cardamom.</td></tr>
+    <tr><td>Cold foam</td><td>Sweet whipped cream foam on top of iced drinks. Made in the KitchenAid; recipes are in the handbook.</td></tr>
+  </table></div>
+  <div class="why"><b>Seasonal drinks rotate.</b> Check the menu board and the <a href="/team#recipes">Recipes section of the handbook</a> for what's on now.</div>
+  <div class="quiz" data-quiz="drinks"></div>
+  <div class="done-row"><button class="btn" data-complete="drinks">Mark lesson complete</button></div>
+</section>
+
+<!-- 6 TEA -->
+<section id="tea" data-lesson>
+  <div class="sec-head"><span class="num">Lesson 6</span><p class="script">tea &amp; more</p><h2>Tea, matcha and non-coffee drinks</h2></div>
+  <p class="lede">All our loose-leaf tea comes from <strong>Jasmine Pearl</strong>, a local Portland tea company.</p>
+  <div class="grid2">
+    <div class="card">
+      <h3>Our teas</h3>
+      <ul>
+        <li><strong>English Breakfast:</strong> bold, malty black tea. Caffeine.</li>
+        <li><strong>Earl Grey:</strong> black tea with bergamot (citrus). Caffeine.</li>
+        <li><strong>Sencha:</strong> Japanese green tea, light and grassy. Some caffeine.</li>
+        <li><strong>Northwest Mint:</strong> herbal. Caffeine-free.</li>
+        <li><strong>Lavender Honey:</strong> herbal and floral. Caffeine-free.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Other non-coffee drinks</h3>
+      <ul>
+        <li><strong>Matcha Latte:</strong> unsweetened, ceremonial-grade matcha powder with milk. Caffeine.</li>
+        <li><strong>Chai Latte:</strong> spiced black tea with steamed milk. Caffeine.</li>
+        <li><strong>London Fog:</strong> Earl Grey with vanilla and steamed milk.</li>
+        <li><strong>Hot Chocolate:</strong> chocolate and steamed milk.</li>
+        <li><strong>Kids Steamer:</strong> steamed milk at kids' temp, with a flavor if they'd like.</li>
+      </ul>
+    </div>
+  </div>
+  <h3>How much tea?</h3>
+  <div class="tablewrap"><table>
+    <tr><th>Size</th><th>Hot tea</th><th>Hot London Fog</th><th>Iced tea</th><th>Matcha</th></tr>
+    <tr><td>8 oz</td><td>1 tsp</td><td>2 tsp</td><td>—</td><td>1 heaping tsp</td></tr>
+    <tr><td>12 oz</td><td>1½ tsp</td><td>3 tsp</td><td>3 tsp</td><td>1½ heaping tsp</td></tr>
+    <tr><td>16 oz</td><td>2 tsp</td><td>4 tsp</td><td>4 tsp</td><td>2 heaping tsp</td></tr>
+    <tr><td>24 oz</td><td>—</td><td>—</td><td>5 tsp</td><td>2½ heaping tsp</td></tr>
+  </table></div>
+  <div class="why"><b>Easy way to remember:</b> 1 tsp for an 8 oz, then add half a teaspoon each size up. London Fogs and iced tea use double.</div>
+  <div class="quiz" data-quiz="tea"></div>
+  <div class="done-row"><button class="btn" data-complete="tea">Mark lesson complete</button></div>
+</section>
+
+<!-- 7 GUESTS -->
+<section id="guests" data-lesson>
+  <div class="sec-head"><span class="num">Lesson 7</span><p class="script">register &amp; guests</p><h2>Taking care of people</h2></div>
+  <p class="lede">People may come for the coffee, but they come back because of how we make them feel. This lesson matters as much as espresso.</p>
+  <h3>Taking an order</h3>
+  <ol class="steps">
+    <li><strong>Greet right away.</strong> Even if you're busy: "Hi! I'll be right with you!"</li>
+    <li><strong>Ask what they'd like.</strong> If they're unsure, ask what they usually enjoy and suggest something.</li>
+    <li><strong>Confirm the details:</strong> size, hot or iced, milk, any flavor, for here or to go.</li>
+    <li><strong>Get their name</strong> and use it.</li>
+    <li><strong>Ring it up in Square.</strong> Your trainer will show you the buttons, modifiers and payments.</li>
+    <li><strong>Thank them</strong> and let them know where to pick up.</li>
+  </ol>
+  <div class="grid2">
+    <div class="card">
+      <h3>What we expect with every guest</h3>
+      <ul>
+        <li>Greet them right away.</li>
+        <li>Learn names and use them.</li>
+        <li>Give thoughtful suggestions.</li>
+        <li>Invite them into the conversation behind the bar.</li>
+        <li>Walk for-here drinks and pastries to their table.</li>
+        <li>Say goodbye and thank them on their way out.</li>
+        <li>If a drink isn't right, remake it happily.</li>
+        <li>Make kids feel welcome too.</li>
+        <li>Always offer dogs a free pup cup!</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>When it gets tough</h3>
+      <ul>
+        <li><strong>Drink not right:</strong> remake it, no charge, no questions.</li>
+        <li><strong>Unhappy guest:</strong> stay calm, listen, apologize and offer a fix.</li>
+        <li><strong>Rude or unsafe guest:</strong> you can ask them to leave. If they won't, or you feel unsafe, call 911.</li>
+        <li><strong>Not sure?</strong> Text Kynzey.</li>
+      </ul>
+      <p class="muted" style="margin-top:10px">Full details are in the <a href="/team#on-shift">handbook</a>.</p>
+    </div>
+  </div>
+  <div class="band"><span class="label">When it gets busy</span><p>Embrace the chaos. Have fun, stay calm. One drink at a time.</p></div>
+  <div class="quiz" data-quiz="guests"></div>
+  <div class="done-row"><button class="btn" data-complete="guests">Mark lesson complete</button></div>
+</section>
+
+<!-- 8 CLEAN -->
+<section id="clean" data-lesson>
+  <div class="sec-head"><span class="num">Lesson 8</span><p class="script">clean &amp; safe</p><h2>Food safety and keeping it clean</h2></div>
+  <div class="grid2">
+    <div class="card">
+      <h3>Every shift</h3>
+      <ul>
+        <li>Wash your hands when you arrive, after breaks, after trash or dishes, and whenever they're dirty.</li>
+        <li>Wear gloves when handling pastries.</li>
+        <li>Wipe counters with the bleach bucket sanitizer.</li>
+        <li>Keep milk cold. Put it back in the fridge between drinks when it's slow.</li>
+        <li>Label and date everything you make or open.</li>
+        <li>Eat and drink outside the bar, and keep your drinks out of the work area.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Allergies</h3>
+      <ul>
+        <li><strong>Common ones here:</strong> dairy (most drinks), tree nuts (almond milk) and gluten (pastries).</li>
+        <li>Take every allergy seriously. Use a clean pitcher and wipe the wand well.</li>
+        <li><strong>Not sure what's in something? Say so.</strong> Never guess about an allergy.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Safety</h3>
+      <ul>
+        <li>The <strong>first aid kit</strong> and <strong>fire extinguisher</strong> are in the closet.</li>
+        <li>Steam wands and the group heads are very hot. Keep hands clear.</li>
+        <li>In an emergency, call <strong>911</strong> first, then Kynzey.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Food handler card</h3>
+      <p>Get your Oregon food handler card within 30 days of starting and email it to Kynzey.</p>
+    </div>
+  </div>
+  <div class="quiz" data-quiz="clean"></div>
+  <div class="done-row"><button class="btn" data-complete="clean">Mark lesson complete</button></div>
+</section>
+
+<!-- SHIFTS -->
+<section id="shifts">
+  <div class="sec-head"><span class="num">On the floor</span><p class="script">training shifts</p><h2>Your 3–5 training shifts</h2></div>
+  <p class="lede">Your trainer works beside you and checks off each skill once you can do it on your own. Experienced baristas may move faster. Brand-new baristas usually take all five, and that's totally fine.</p>
+  <div id="shift-list"></div>
+  <div class="done-row"><button class="btn ghost" id="reset-all">Clear all progress on this device</button></div>
+</section>
+
+<!-- WORDS -->
+<section id="words">
+  <div class="sec-head"><span class="num">Look it up</span><p class="script">words to know</p><h2>Coffee shop vocabulary</h2></div>
+  <ul class="term">
+    <li><b>Pull a shot</b>Make a shot of espresso.</li>
+    <li><b>Double / quad</b>Two shots / four shots of espresso.</li>
+    <li><b>Dial in</b>Adjust the grinder so shots hit our target time and amount.</li>
+    <li><b>Dose</b>The amount of ground coffee in the basket.</li>
+    <li><b>Tamp</b>Press the grounds flat and firm.</li>
+    <li><b>Puck</b>The used, packed coffee left in the basket after a shot.</li>
+    <li><b>Crema</b>The golden foam on top of a fresh shot.</li>
+    <li><b>Purge</b>Run water or steam briefly to clean the group head or wand.</li>
+    <li><b>Microfoam</b>Silky steamed milk with tiny bubbles, used for latte art.</li>
+    <li><b>Stretch</b>Adding air to milk at the start of steaming.</li>
+    <li><b>Backflush</b>Cleaning the group heads with cleaner at close.</li>
+    <li><b>Honey process</b>Drying coffee seeds with some fruit left on. Makes it sweeter. No honey added.</li>
+    <li><b>Cold foam</b>Sweet, whipped cold cream foam for iced drinks.</li>
+    <li><b>Pup cup</b>A free little cup for dogs. Always offer one!</li>
+  </ul>
+</section>
+
+</main>
+
+<footer class="wrap">
+  <p class="script" style="font-size:40px">you've got this</p>
+  <p class="muted">Questions or concerns? Ask Kynzey anytime: <a href="tel:+15035045647">503-504-5647</a>. · <a href="/team">Team handbook</a></p>
+  <div class="stripes" aria-hidden="true"></div>
+</footer>
+
+<script>
+(function(){
+  var QUIZ={
+    coffee101:[
+      {q:'What does "honey process" mean for Pura Vida?',o:['Honey is added to the beans','Some fruit is left on the seed while it dries','It is roasted with honey','It is a decaf coffee'],a:1,e:'No honey is added. Leaving some of the sticky fruit on while drying makes the coffee taste sweeter.'},
+      {q:'Which of our drips is medium/dark?',o:['Pura Vida','Dos Manos'],a:1,e:'Dos Manos is medium/dark. Pura Vida is a medium, honey-process coffee.'},
+      {q:'What makes espresso different from drip?',o:['It uses different beans','Hot water is pushed through very fine, packed grounds under pressure','It is brewed cold','It steeps for 24 hours'],a:1,e:'Espresso is about pressure, a fine grind and a short brew time.'}
+    ],
+    tour:[
+      {q:'What is a portafilter?',o:['The handle with a basket that holds ground coffee','The arm that steams milk','The grinder','The water tower'],a:0,e:'It locks into the group head on the espresso machine.'},
+      {q:'What do you do right after steaming milk every time?',o:['Nothing until close','Wipe and purge the steam wand','Turn off the machine','Rinse the grinder'],a:1,e:'Milk bakes onto a hot wand fast. Wipe and purge immediately.'},
+      {q:'What is the bleach bucket for?',o:['Washing hands','Sanitizing counters','Cleaning the steam wand','Soaking pastries'],a:1,e:'It holds sanitizer water for wiping surfaces. Filled at open, dumped at close.'}
+    ],
+    espresso:[
+      {q:'What is our espresso target?',o:['1 oz in 15 seconds','About 2 oz in 25–30 seconds','4 oz in 60 seconds','About 2 oz in 10 seconds'],a:1,e:'About 2 oz in 25–30 seconds.'},
+      {q:'Your shot finished in 18 seconds and tastes sour. What do you do?',o:['Grind coarser','Grind finer','Tamp lighter','Use more water'],a:1,e:'Too fast means the water rushed through. A finer grind slows it down.'},
+      {q:'Your shot took 40 seconds and tastes bitter. What do you do?',o:['Grind finer','Grind coarser','Pull it longer','Nothing'],a:1,e:'Too slow means the water got stuck. A coarser grind speeds it up.'},
+      {q:'How many shots go in a 24 oz iced drink?',o:['Single','Double','Triple','Quad'],a:3,e:'All other sizes are doubles. The 24 oz iced gets a quad.'},
+      {q:'When adjusting the grinder, you should...',o:['Make one big change','Change one small step at a time','Change the grind and the tamp together','Only adjust at close'],a:1,e:'Small steps, one thing at a time, and test again.'}
+    ],
+    milk:[
+      {q:'What temperature do we steam milk to?',o:['100–120°F','140–155°F, aiming for about 150°F','170–180°F','Until it boils'],a:1,e:'140–155°F, aiming for about 150°F.'},
+      {q:'When do you add air to the milk?',o:['At the very end','Only at the start, before about 100°F','The whole time','Never'],a:1,e:'Stretch early while the milk is cool, then sink the tip and spin.'},
+      {q:'What is kids’ temp?',o:['90°F','120–130°F','150°F','165°F'],a:1,e:'120–130°F for steamers and kids’ hot chocolate.'},
+      {q:'Which milk is a tree-nut allergen?',o:['Oat','Whole','Almond','Non-fat'],a:2,e:'Almond milk. Use a clean pitcher and wipe the wand well for allergy orders.'},
+      {q:'Which drinks get latte art?',o:['Only lattes','Only when it’s slow','Every drink','None'],a:2,e:'Latte art on every drink.'}
+    ],
+    drinks:[
+      {q:'How much syrup goes in a 16 oz vanilla latte?',o:['0.5 oz','0.75 oz','1 oz','1.75 oz'],a:2,e:'16 oz gets 1 oz of most syrups and sauces.'},
+      {q:'How much caramel goes in a 12 oz caramel latte?',o:['0.25 oz','0.5 oz','0.75 oz','1 oz'],a:1,e:'Honey, caramel and maple use less: 0.5 oz for a 12 oz.'},
+      {q:'How is an Americano built?',o:['Espresso first, then water','Water first, then espresso on top','Espresso and steamed milk','Drip coffee with a shot'],a:1,e:'Water first, then espresso on top.'},
+      {q:'Which size does NOT exist?',o:['12 oz iced','16 oz hot','8 oz iced','24 oz iced'],a:2,e:'No 8 oz iced and no 24 oz hot.'},
+      {q:'How long does our cold brew steep?',o:['4 hours','12 hours','24 hours','2 days'],a:2,e:'24 hours.'},
+      {q:'What goes in a Bee Sting?',o:['Honey and sea salt','Vanilla and cinnamon','Caramel and chocolate','Lavender and honey'],a:0,e:'Real honey and sea salt.'}
+    ],
+    tea:[
+      {q:'Where does our tea come from?',o:['A national brand','Jasmine Pearl, a local Portland tea company','We make our own','It changes weekly'],a:1,e:'Jasmine Pearl, a local Portland tea company.'},
+      {q:'How much tea for a 12 oz hot tea?',o:['1 tsp','1½ tsp','3 tsp','2 tsp'],a:1,e:'1 tsp for 8 oz, plus half a teaspoon each size up.'},
+      {q:'How much tea for a 16 oz London Fog?',o:['2 tsp','3 tsp','4 tsp','5 tsp'],a:2,e:'London Fogs use double: 4 tsp for a 16 oz.'},
+      {q:'Which teas are caffeine-free?',o:['Earl Grey and Sencha','Northwest Mint and Lavender Honey','English Breakfast and Earl Grey','All of them'],a:1,e:'Northwest Mint and Lavender Honey are herbal and caffeine-free.'},
+      {q:'Is our matcha sweetened?',o:['Yes','No, it’s unsweetened ceremonial grade'],a:1,e:'Unsweetened, ceremonial-grade matcha.'}
+    ],
+    guests:[
+      {q:'A guest walks in while you’re pulling shots. What do you do?',o:['Finish first, then look up','Greet them right away','Wait for them to say hi','Ask a coworker to handle it'],a:1,e:'Greet right away, even if you can’t help yet: "Hi! I’ll be right with you!"'},
+      {q:'A guest says their latte isn’t right. What do you do?',o:['Explain how it was made','Charge for a new one','Remake it happily, no charge','Offer a discount next time'],a:2,e:'Remake it, no questions and no charge.'},
+      {q:'Someone comes in with a well-behaved dog. What do you offer?',o:['Nothing','A free pup cup','A water bowl only','A discount'],a:1,e:'Always offer a free pup cup!'},
+      {q:'What do we do with for-here drinks and pastries?',o:['Call names loudly','Leave them on the counter','Walk them out to the table','Put them on a tray by the register'],a:2,e:'We walk for-here orders to the guest.'}
+    ],
+    clean:[
+      {q:'What do you wear when filling the pastry case?',o:['Nothing special','Gloves','An oven mitt','A hairnet only'],a:1,e:'Put on gloves before handling pastries.'},
+      {q:'A guest asks if a pastry has nuts and you don’t know. What do you say?',o:['"Probably not"','"It should be fine"','"I’m not sure" and find out, or let them know you can’t confirm','Guess based on how it looks'],a:2,e:'Never guess about allergies.'},
+      {q:'Where are the first aid kit and fire extinguisher?',o:['Under the register','In the closet','Behind the espresso machine','In the bathroom'],a:1,e:'Both are in the closet.'},
+      {q:'When do you need your Oregon food handler card?',o:['Before your first shift','Within 30 days of starting','Within a year','It’s optional'],a:1,e:'Within 30 days. Email it to Kynzey.'}
+    ]
+  };
+
+  var SHIFTS=[
+    {t:'Shift 1',p:'Watch & welcome',g:'Get comfortable. Meet the space, the team and the guests.',k:['Tour the bar and name every tool','Wash hands, put on gloves and fill the pastry case','Greet guests and take orders with your trainer','Ring up orders in Square with help','Brew a batch of drip coffee','Make hot and iced tea using the tea chart','Help with the closing checklist']},
+    {t:'Shift 2',p:'Espresso',g:'Learn to pull great shots and start dialing in.',k:['Purge, dose, level and tamp correctly','Pull a shot that hits about 2 oz in 25–30 seconds','Taste a fast, slow and right-on shot','Adjust the grinder with your trainer','Make Americanos and straight espresso','Take orders and ring up on your own']},
+    {t:'Shift 3',p:'Milk & lattes',g:'Steam silky milk and build hot drinks.',k:['Steam milk to about 150°F with microfoam','Wipe and purge the wand every time','Steam kids’ temp and alt milks','Pour a heart','Build hot lattes and mochas with the right syrup amounts','Make cappuccinos, cortados and macchiatos']},
+    {t:'Shift 4',p:'Full bar',g:'Work the whole bar with your trainer as backup.',k:['Build iced drinks and 24 oz quads correctly','Make cold foam in the KitchenAid','Make London Fogs, chai and matcha','Keep up during a rush, one drink at a time','Run the opening checklist with your trainer','Run the closing checklist with your trainer']},
+    {t:'Shift 5',p:'Solo with backup',g:'Run the bar yourself. Your trainer steps in only if needed.',k:['Dial in espresso at open on your own','Handle register and bar smoothly','Pour latte art on every drink','Handle a remake or unhappy guest calmly','Complete opening or closing on your own']}
+  ];
+
+  function load(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v;}catch(e){return d;}}
+  function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+
+  // quizzes
+  document.querySelectorAll('[data-quiz]').forEach(function(box){
+    var key=box.getAttribute('data-quiz'), qs=QUIZ[key]||[], right=0, answered=0;
+    box.innerHTML='<h3>Quick check <span class="score"></span></h3>';
+    var score=box.querySelector('.score');
+    function upd(){score.textContent=answered?right+' of '+qs.length+' right':qs.length+' questions';}
+    qs.forEach(function(item){
+      var d=document.createElement('div');d.className='q';
+      var p=document.createElement('p');p.textContent=item.q;d.appendChild(p);
+      var opts=document.createElement('div');opts.className='opts';
+      var ex=document.createElement('p');ex.className='explain';ex.hidden=true;
+      item.o.forEach(function(text,i){
+        var b=document.createElement('button');b.type='button';b.textContent=text;
+        b.addEventListener('click',function(){
+          var all=opts.querySelectorAll('button');
+          all.forEach(function(x){x.disabled=true;});
+          all[item.a].classList.add('right');
+          if(i!==item.a){b.classList.add('wrong');}else{right++;}
+          answered++;
+          ex.textContent=(i===item.a?'Yes! ':'Not quite. ')+item.e;ex.hidden=false;upd();
+        });
+        opts.appendChild(b);
+      });
+      d.appendChild(opts);d.appendChild(ex);box.appendChild(d);
+    });
+    var again=document.createElement('button');again.type='button';again.className='btn ghost';again.textContent='Try again';again.style.marginTop='14px';
+    again.addEventListener('click',function(){
+      right=0;answered=0;
+      box.querySelectorAll('.opts button').forEach(function(b){b.disabled=false;b.classList.remove('right','wrong');});
+      box.querySelectorAll('.explain').forEach(function(e){e.hidden=true;});upd();
+    });
+    box.appendChild(again);upd();
+  });
+
+  // lesson completion
+  var lessons=[].slice.call(document.querySelectorAll('[data-lesson]')).map(function(s){return s.id;});
+  var done=load('overflow-training-done',{});
+  var bar=document.getElementById('bar'), label=document.getElementById('progress-label');
+  function render(){
+    var n=lessons.filter(function(id){return done[id];}).length;
+    bar.style.width=(n/lessons.length*100)+'%';
+    label.textContent=n+' of '+lessons.length+' lessons complete'+(n===lessons.length?' — amazing work!':'');
+    document.querySelectorAll('[data-complete]').forEach(function(b){
+      var id=b.getAttribute('data-complete');
+      b.classList.toggle('complete',!!done[id]);
+      b.textContent=done[id]?'✓ Lesson complete':'Mark lesson complete';
+    });
+    document.querySelectorAll('#toc a').forEach(function(a){a.classList.toggle('done',!!done[a.getAttribute('href').slice(1)]);});
+  }
+  document.querySelectorAll('[data-complete]').forEach(function(b){
+    b.addEventListener('click',function(){var id=b.getAttribute('data-complete');done[id]=!done[id];save('overflow-training-done',done);render();});
+  });
+  render();
+
+  // shifts
+  var sdata=load('overflow-training-shifts',{});
+  var list=document.getElementById('shift-list');
+  SHIFTS.forEach(function(sh,si){
+    var wrap=document.createElement('div');wrap.className='shift';
+    var h=document.createElement('h3');h.textContent=sh.t+' ';var pill=document.createElement('span');pill.className='pill';pill.textContent=sh.p;h.appendChild(pill);wrap.appendChild(h);
+    var g=document.createElement('p');g.className='goal';g.textContent=sh.g;wrap.appendChild(g);
+    var ul=document.createElement('ul');ul.className='check';
+    sh.k.forEach(function(text,ki){
+      var id='s'+si+'k'+ki;
+      var li=document.createElement('li');var lab=document.createElement('label');
+      var cb=document.createElement('input');cb.type='checkbox';cb.checked=!!sdata[id];
+      cb.addEventListener('change',function(){sdata[id]=cb.checked;save('overflow-training-shifts',sdata);});
+      var sp=document.createElement('span');sp.textContent=text;
+      lab.appendChild(cb);lab.appendChild(sp);li.appendChild(lab);ul.appendChild(li);
+    });
+    wrap.appendChild(ul);
+    var so=document.createElement('div');so.className='signoff';
+    var l=document.createElement('label');l.textContent='Trainer initials & date:';
+    var inp=document.createElement('input');inp.type='text';inp.placeholder='e.g. KM 11/20';inp.value=sdata['s'+si+'sign']||'';
+    inp.addEventListener('input',function(){sdata['s'+si+'sign']=inp.value;save('overflow-training-shifts',sdata);});
+    var iid='sign'+si;inp.id=iid;l.setAttribute('for',iid);
+    so.appendChild(l);so.appendChild(inp);wrap.appendChild(so);
+    list.appendChild(wrap);
+  });
+
+  document.getElementById('reset-all').addEventListener('click',function(){
+    if(!confirm('Clear all lessons and shift checkoffs on this device?'))return;
+    done={};sdata={};save('overflow-training-done',done);save('overflow-training-shifts',sdata);
+    location.reload();
+  });
+
+  // active nav
+  var links=[].slice.call(document.querySelectorAll('#toc a')), map={};
+  links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a;});
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){links.forEach(function(l){l.classList.remove('on');});var a=map[en.target.id];if(a){a.classList.add('on');var ul=a.parentNode.parentNode,li=a.parentNode;if(li.offsetLeft<ul.scrollLeft||li.offsetLeft+li.offsetWidth>ul.scrollLeft+ul.clientWidth){ul.scrollLeft=li.offsetLeft-16;}}}});},{rootMargin:'-30% 0px -60% 0px'});
+    document.querySelectorAll('main section').forEach(function(s){io.observe(s);});
+  }
+})();
+</script>
+</body>
+</html>
