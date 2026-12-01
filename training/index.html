@@ -126,6 +126,23 @@ td:first-child{font-weight:700;white-space:nowrap}
 
 footer{padding:56px 0 30px}
 footer .stripes{height:14px;margin-inline:-16px;margin-top:20px;background:repeating-linear-gradient(90deg,#6F7446 0 36px,#E5DDC8 36px 72px)}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;padding:0;list-style:none}
+.legend li{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:4px 12px 4px 6px}
+.legend i{width:16px;height:16px;border-radius:50%;border:1px solid rgba(0,0,0,.15);display:inline-block}
+.drinkgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-bottom:22px}
+.drink{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:12px 12px 14px;text-align:center;display:grid;gap:4px;align-content:start}
+.drink svg{width:100%;max-width:130px;height:auto;margin:0 auto;color:var(--ink)}
+.drink b{font-size:16px;line-height:1.25}
+.drink .sz{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--olive)}
+.drink small{font-size:13px;color:var(--muted);line-height:1.4}
+.sizes{display:flex;gap:4px;align-items:flex-end;justify-content:center;flex-wrap:wrap;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 10px;margin-bottom:14px}
+.sizes figure{margin:0;text-align:center;width:104px}
+.sizes svg{width:100%;height:auto;color:var(--ink)}
+.sizes figcaption{font-size:14px;font-weight:700}
+.sizes figcaption span{display:block;font-size:12px;font-weight:600;color:var(--muted)}
+.sizes .lab{width:100%;text-align:center;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--olive);margin-bottom:4px}
+.cup-code{display:inline-block;font-family:'Marker Felt','Comic Sans MS','Chalkboard SE',var(--sans);font-weight:700;font-size:20px;color:var(--ox);background:var(--bg);border:1.5px dashed var(--line);border-radius:10px;padding:2px 12px;min-width:64px;text-align:center}
+.circ{display:inline-grid;place-items:center;width:1.5em;height:1.5em;border:2px solid currentColor;border-radius:50%;line-height:1;font-size:.85em}
 </style>
 </head>
 <body>
@@ -148,8 +165,10 @@ footer .stripes{height:14px;margin-inline:-16px;margin-top:20px;background:repea
     <li><a href="#espresso">3 · Espresso<span class="tick">✓</span></a></li>
     <li><a href="#milk">4 · Milk<span class="tick">✓</span></a></li>
     <li><a href="#drinks">5 · Building drinks<span class="tick">✓</span></a></li>
+    <li><a href="#guide">Drink guide</a></li>
     <li><a href="#tea">6 · Tea &amp; more<span class="tick">✓</span></a></li>
     <li><a href="#guests">7 · Register &amp; guests<span class="tick">✓</span></a></li>
+    <li><a href="#key">Cup key<span class="tick">✓</span></a></li>
     <li><a href="#clean">8 · Clean &amp; safe<span class="tick">✓</span></a></li>
     <li><a href="#shifts">Training shifts</a></li>
     <li><a href="#words">Words to know</a></li>
@@ -354,6 +373,28 @@ footer .stripes{height:14px;margin-inline:-16px;margin-top:20px;background:repea
   <div class="done-row"><button class="btn" data-complete="drinks">Mark lesson complete</button></div>
 </section>
 
+<!-- DRINK GUIDE -->
+<section id="guide">
+  <div class="sec-head"><span class="num">Picture it</span><p class="script">drink guide</p><h2>What's inside each drink</h2></div>
+  <p class="lede">Each cup shows roughly how much of each ingredient goes in, from the bottom up. Use it to picture a drink before you make it.</p>
+  <ul class="legend" id="legend"></ul>
+  <h3>Our cup sizes</h3>
+  <div class="sizes" id="sizes-hot"><div class="lab">Hot</div></div>
+  <div class="sizes" id="sizes-iced"><div class="lab">Iced</div></div>
+  <p class="muted">No 8 oz iced and no 24 oz hot.</p>
+  <h3 style="margin-top:24px">Small, one-size drinks</h3>
+  <p class="muted">These all start with a double shot. What changes is how much milk and foam goes with it.</p>
+  <div class="drinkgrid" data-group="small"></div>
+  <h3>Hot drinks</h3>
+  <p class="muted">Shown in a 12 oz. Comes in 8, 12 or 16 oz.</p>
+  <div class="drinkgrid" data-group="hot"></div>
+  <h3>Iced drinks</h3>
+  <p class="muted">Shown in a 16 oz. Comes in 12, 16 or 24 oz.</p>
+  <div class="drinkgrid" data-group="iced"></div>
+  <h3>Treats</h3>
+  <div class="drinkgrid" data-group="treats"></div>
+</section>
+
 <!-- 6 TEA -->
 <section id="tea" data-lesson>
   <div class="sec-head"><span class="num">Lesson 6</span><p class="script">tea &amp; more</p><h2>Tea, matcha and non-coffee drinks</h2></div>
@@ -437,19 +478,163 @@ footer .stripes{height:14px;margin-inline:-16px;margin-top:20px;background:repea
   <div class="done-row"><button class="btn" data-complete="guests">Mark lesson complete</button></div>
 </section>
 
-<!-- 8 CLEAN -->
-<section id="clean" data-lesson>
-  <div class="sec-head"><span class="num">Lesson 8</span><p class="script">clean &amp; safe</p><h2>Food safety and keeping it clean</h2></div>
+<!-- CUP KEY -->
+<section id="key" data-lesson>
+  <div class="sec-head"><span class="num">Lesson 7b</span><p class="script">cup key</p><h2>How we mark cups</h2></div>
+  <p class="lede">When it's busy, the person on register writes the order on the cup so bar knows exactly what to make. Learn these by heart. They save a lot of shouting.</p>
   <div class="grid2">
     <div class="card">
-      <h3>Every shift</h3>
+      <h3>Drinks</h3>
+      <div class="tablewrap" style="margin:0"><table>
+        <tr><th>Write</th><th>Means</th></tr>
+        <tr><td><span class="cup-code">L</span></td><td>Latte</td></tr>
+        <tr><td><span class="cup-code">M</span></td><td>Mocha</td></tr>
+        <tr><td><span class="cup-code">AM</span></td><td>Americano</td></tr>
+        <tr><td><span class="cup-code">CAP</span></td><td>Cappuccino</td></tr>
+        <tr><td><span class="cup-code">CORT</span></td><td>Cortado</td></tr>
+        <tr><td><span class="cup-code">BS</span></td><td>Bee Sting</td></tr>
+        <tr><td><span class="cup-code">S&amp;S</span></td><td>Sugar &amp; Spice</td></tr>
+        <tr><td><span class="cup-code">Drip</span></td><td>Drip coffee</td></tr>
+        <tr><td><span class="cup-code">CB</span></td><td>Cold brew</td></tr>
+        <tr><td><span class="cup-code">KHC</span></td><td>Kids hot chocolate</td></tr>
+        <tr><td><span class="cup-code">Kids</span></td><td>Kids' drink, made at kids' temp</td></tr>
+      </table></div>
+    </div>
+    <div class="card">
+      <h3>Milk &amp; extras</h3>
+      <div class="tablewrap" style="margin:0"><table>
+        <tr><th>Write</th><th>Means</th></tr>
+        <tr><td><span class="cup-code"><span class="circ">O</span></span></td><td>Oat milk (an O with a circle around it)</td></tr>
+        <tr><td><span class="cup-code"><span class="circ">A</span></span></td><td>Almond milk (an A with a circle around it)</td></tr>
+        <tr><td><span class="cup-code">NF</span></td><td>Non-fat milk</td></tr>
+        <tr><td><span class="cup-code">+R</span></td><td>Room for cream (leave space at the top)</td></tr>
+        <tr><td><span class="cup-code">+whip</span></td><td>Whipped cream</td></tr>
+        <tr><td><span class="cup-code">VCF</span></td><td>Vanilla cold foam</td></tr>
+      </table></div>
+      <p class="muted" style="margin-top:12px">No milk mark means whole milk.</p>
+    </div>
+    <div class="card">
+      <h3>Flavors</h3>
+      <div class="tablewrap" style="margin:0"><table>
+        <tr><th>Write</th><th>Means</th></tr>
+        <tr><td><span class="cup-code">van</span></td><td>Vanilla</td></tr>
+        <tr><td><span class="cup-code">SF van</span></td><td>Sugar-free vanilla</td></tr>
+        <tr><td><span class="cup-code">card</span></td><td>Cardamom</td></tr>
+        <tr><td><span class="cup-code">map</span></td><td>Maple</td></tr>
+        <tr><td><span class="cup-code">hon</span></td><td>Honey</td></tr>
+        <tr><td><span class="cup-code">carm</span></td><td>Caramel</td></tr>
+        <tr><td><span class="cup-code">lav</span></td><td>Lavender</td></tr>
+      </table></div>
+    </div>
+    <div class="card">
+      <h3>Shots &amp; temperature</h3>
+      <div class="tablewrap" style="margin:0"><table>
+        <tr><th>Write</th><th>Means</th></tr>
+        <tr><td><span class="cup-code"><span class="circ">3</span></span></td><td>A circled number is the <strong>total</strong> number of shots, when a guest adds shots. Circled 3 = 3 shots total.</td></tr>
+        <tr><td><span class="cup-code">X&deg;</span></td><td>Extra hot (up to about 165&deg;F)</td></tr>
+        <tr><td><span class="cup-code">Kids</span></td><td>Kids' temp (120&ndash;130&deg;F)</td></tr>
+      </table></div>
+    </div>
+  </div>
+  <div class="why"><b>Write clearly and the same way every time.</b> Bar should be able to read the cup in one glance. If you're ever unsure what a mark means, ask before you make it.</div>
+  <div class="quiz" data-quiz="key"></div>
+  <div class="done-row"><button class="btn" data-complete="key">Mark lesson complete</button></div>
+</section>
+
+<!-- 8 CLEAN -->
+<section id="clean" data-lesson>
+  <div class="sec-head"><span class="num">Lesson 8</span><p class="script">clean &amp; safe</p><h2>Food safety and health (Oregon rules)</h2></div>
+  <p class="lede">Oregon has a food code that every café must follow, and the county inspects us. Most of it comes down to three things: clean hands, cold milk and staying home when you're sick.</p>
+
+  <div class="band"><span class="label">The big three</span><p>Wash your hands. Keep dairy at 41°F or colder. Stay home if you're sick.</p></div>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>Your food handler card</h3>
       <ul>
-        <li>Wash your hands when you arrive, after breaks, after trash or dishes, and whenever they're dirty.</li>
-        <li>Wear gloves when handling pastries.</li>
-        <li>Wipe counters with the bleach bucket sanitizer.</li>
-        <li>Keep milk cold. Put it back in the fridge between drinks when it's slow.</li>
-        <li>Label and date everything you make or open.</li>
-        <li>Eat and drink outside the bar, and keep your drinks out of the work area.</li>
+        <li>Oregon law requires it within <strong>30 days</strong> of starting.</li>
+        <li>It costs $10 and is good for <strong>3 years</strong>.</li>
+        <li>It has to be an <strong>Oregon</strong> card. Cards from other states don't count, and some websites falsely claim to be approved.</li>
+        <li>Get it from the <a href="https://foodhandlercard.multco.us/" target="_blank" rel="noopener">Multnomah County official site</a>, then email it to Kynzey.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Feeling sick? Stay home and tell Kynzey</h3>
+      <p>Call or text Kynzey before your shift if you have:</p>
+      <ul>
+        <li>Vomiting or diarrhea</li>
+        <li>Fever with a sore throat</li>
+        <li>Jaundice (yellow skin or eyes)</li>
+      </ul>
+      <p style="margin-top:10px">After vomiting or diarrhea, you <strong>can't work until 24 hours after symptoms are gone</strong>. If a doctor diagnoses you with a foodborne illness (like norovirus, hepatitis A, salmonella, shigella or E. coli), tell Kynzey right away.</p>
+    </div>
+  </div>
+
+  <h3>Handwashing</h3>
+  <div class="grid2">
+    <div class="card">
+      <h3>When</h3>
+      <ul>
+        <li>When you arrive and after every break</li>
+        <li>After the restroom, eating, drinking or using your phone</li>
+        <li>After touching your face, hair, trash, dirty dishes or money</li>
+        <li>Before putting on gloves, and when switching tasks</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>How</h3>
+      <ol>
+        <li>Use the <strong>hand sink only</strong>. Never wash hands in a dish or prep sink.</li>
+        <li>Warm water and soap.</li>
+        <li>Scrub for at least <strong>20 seconds</strong>, including between fingers and under nails.</li>
+        <li>Rinse and dry with a paper towel. Use the towel to turn off the faucet.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>No bare hands on ready-to-eat food</h3>
+      <ul>
+        <li>Use <strong>gloves, tongs or bakery paper</strong> for pastries and anything that won't be cooked.</li>
+        <li>Change gloves when they tear, get dirty, or you switch tasks. Gloves don't replace handwashing.</li>
+        <li>Scoop ice with the <strong>ice scoop only</strong>, never a cup or your hand. Store the scoop handle-up, outside the ice.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Keep cold food cold</h3>
+      <ul>
+        <li>Milk, half &amp; half, cream and cold foam must stay at <strong>41°F or colder</strong>.</li>
+        <li>Put milk back in the fridge between drinks when it's slow. Don't leave it sitting on the counter.</li>
+        <li>If something feels warm or you're not sure how long it's been out, ask before using it.</li>
+        <li>When in doubt, throw it out.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Label and date</h3>
+      <ul>
+        <li>Anything perishable we make or open and keep past a day gets a <strong>label with the date</strong>: cold foam, cold brew, opened milk and house-made syrups.</li>
+        <li>Perishable food has to be thrown out within <strong>7 days</strong>. The day it's made counts as day 1, so something made May 1 is tossed May 7.</li>
+        <li>The printed date on a carton doesn't replace our label once it's opened.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Personal hygiene</h3>
+      <ul>
+        <li>Hair tied back or covered.</li>
+        <li>Keep hand and wrist jewelry minimal. A plain band ring is fine.</li>
+        <li>Clean clothes and apron.</li>
+        <li>Cover any cut or burn on your hands with a bandage <strong>and</strong> a glove.</li>
+        <li>No eating, gum, smoking or vaping behind the bar. Keep your own drink outside the work area.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Clean and sanitize</h3>
+      <ul>
+        <li>Wipe counters with the sanitizer (bleach) bucket. Change the water when it gets dirty.</li>
+        <li>Check the sanitizer strength with test strips. Your trainer will show you the right color.</li>
+        <li>Dishes: wash, rinse, then sanitize. The dishwasher does all three.</li>
+        <li>Wipe and purge the steam wand after every drink.</li>
       </ul>
     </div>
     <div class="card">
@@ -464,13 +649,9 @@ footer .stripes{height:14px;margin-inline:-16px;margin-top:20px;background:repea
       <h3>Safety</h3>
       <ul>
         <li>The <strong>first aid kit</strong> and <strong>fire extinguisher</strong> are in the closet.</li>
-        <li>Steam wands and the group heads are very hot. Keep hands clear.</li>
+        <li>Steam wands and group heads are very hot. Keep hands clear.</li>
         <li>In an emergency, call <strong>911</strong> first, then Kynzey.</li>
       </ul>
-    </div>
-    <div class="card">
-      <h3>Food handler card</h3>
-      <p>Get your Oregon food handler card within 30 days of starting and email it to Kynzey.</p>
     </div>
   </div>
   <div class="quiz" data-quiz="clean"></div>
@@ -562,11 +743,31 @@ footer .stripes{height:14px;margin-inline:-16px;margin-top:20px;background:repea
       {q:'Someone comes in with a well-behaved dog. What do you offer?',o:['Nothing','A free pup cup','A water bowl only','A discount'],a:1,e:'Always offer a free pup cup!'},
       {q:'What do we do with for-here drinks and pastries?',o:['Call names loudly','Leave them on the counter','Walk them out to the table','Put them on a tray by the register'],a:2,e:'We walk for-here orders to the guest.'}
     ],
+    key:[
+      {q:'A cup says "CORT." What do you make?',o:['Cold brew','Cortado','Cappuccino','Cold foam'],a:1,e:'CORT = Cortado.'},
+      {q:'A cup has an A with a circle around it. What milk?',o:['Whole','Oat','Almond','Non-fat'],a:2,e:'Circled A = almond milk. Remember: tree-nut allergen, so use a clean pitcher.'},
+      {q:'What does "+R" mean?',o:['Add a shot','Room for cream','Repeat order','Reheat'],a:1,e:'+R = leave room for cream at the top.'},
+      {q:'A cup says "BS" with a circled O. What is it?',o:['Brown sugar latte with oat','Bee Sting with oat milk','Bee Sting with whole milk','Brown sugar cold foam'],a:1,e:'BS = Bee Sting, circled O = oat milk.'},
+      {q:'How do you mark a Sugar & Spice?',o:['SS','S&S','SUG','SPICE'],a:1,e:'S&S.'},
+      {q:'A cup says "AM NF"?',o:['Americano with non-fat milk','A morning latte','Almond mocha','Americano, no foam'],a:0,e:'AM = Americano, NF = non-fat milk.'},
+      {q:'A cup says "L" with a circled 3. What do you make?',o:['3 lattes','A latte with 3 shots total','A latte with 3 extra shots','A 3 oz latte'],a:1,e:'A circled number is the total number of shots.'},
+      {q:'What does "X°" mean?',o:['No foam','Extra hot','Iced','Extra shot'],a:1,e:'X with a degree sign = extra hot, up to about 165°F.'},
+      {q:'A cup says "CB VCF." What is it?',o:['Cappuccino with vanilla','Cold brew with vanilla cold foam','Cold brew, very cold','Cortado with vanilla'],a:1,e:'CB = cold brew, VCF = vanilla cold foam.'},
+      {q:'Which flavor is "carm"?',o:['Cardamom','Caramel','Maple','Cream'],a:1,e:'carm = caramel. Cardamom is "card."'},
+      {q:'A cup says "L card hon." What flavors?',o:['Caramel and honey','Cardamom and honey','Cardamom and hazelnut','Caramel and half & half'],a:1,e:'card = cardamom, hon = honey.'},
+      {q:'A cup says "M" and nothing else about milk. Which milk?',o:['Oat','Non-fat','Whole','Almond'],a:2,e:'M = Mocha. No milk mark means whole milk.'}
+    ],
     clean:[
-      {q:'What do you wear when filling the pastry case?',o:['Nothing special','Gloves','An oven mitt','A hairnet only'],a:1,e:'Put on gloves before handling pastries.'},
-      {q:'A guest asks if a pastry has nuts and you don’t know. What do you say?',o:['"Probably not"','"It should be fine"','"I’m not sure" and find out, or let them know you can’t confirm','Guess based on how it looks'],a:2,e:'Never guess about allergies.'},
-      {q:'Where are the first aid kit and fire extinguisher?',o:['Under the register','In the closet','Behind the espresso machine','In the bathroom'],a:1,e:'Both are in the closet.'},
-      {q:'When do you need your Oregon food handler card?',o:['Before your first shift','Within 30 days of starting','Within a year','It’s optional'],a:1,e:'Within 30 days. Email it to Kynzey.'}
+      {q:'How long do you have to get your Oregon food handler card?',o:['Before your first shift','Within 30 days of starting','Within 6 months','It’s optional'],a:1,e:'Oregon law: within 30 days. It’s good for 3 years. Email it to Kynzey.'},
+      {q:'You threw up last night but feel fine this morning. Can you work today?',o:['Yes, if you feel fine','Yes, with gloves on','No. Wait until 24 hours after symptoms are gone, and tell Kynzey','Only on register'],a:2,e:'You can’t work until 24 hours after vomiting or diarrhea have stopped.'},
+      {q:'How long should you scrub when washing your hands?',o:['5 seconds','At least 20 seconds','1 minute','Just rinse'],a:1,e:'At least 20 seconds with soap and warm water, at the hand sink.'},
+      {q:'What temperature must milk and cold foam stay at or below?',o:['32°F','41°F','50°F','Room temperature is fine'],a:1,e:'41°F or colder.'},
+      {q:'Cold foam was made on Monday. What’s the latest it can be used?',o:['Wednesday','Sunday (7 days, counting Monday as day 1)','Next Monday','Until it smells off'],a:1,e:'7 days max, and the day it’s made counts as day 1.'},
+      {q:'How should you grab a pastry for a guest?',o:['Clean bare hands','Gloves, tongs or bakery paper','With a napkin you’ve used','Any way, if you just washed'],a:1,e:'No bare hands on ready-to-eat food.'},
+      {q:'You need ice for a drink. What do you use?',o:['The cup','Your gloved hand','The ice scoop','Whatever is closest'],a:2,e:'Ice scoop only, stored handle-up outside the ice.'},
+      {q:'You have a small cut on your finger. What do you do?',o:['Nothing','Bandage it and wear a glove','Just a bandage','Go home'],a:1,e:'Cover cuts on hands with a bandage and a glove.'},
+      {q:'A guest asks if a pastry has nuts and you don’t know. What do you say?',o:['"Probably not"','"It should be fine"','"I’m not sure," and find out or let them know you can’t confirm','Guess based on how it looks'],a:2,e:'Never guess about allergies.'},
+      {q:'Where are the first aid kit and fire extinguisher?',o:['Under the register','In the closet','Behind the espresso machine','In the bathroom'],a:1,e:'Both are in the closet.'}
     ]
   };
 
@@ -665,6 +866,96 @@ footer .stripes{height:14px;margin-inline:-16px;margin-top:20px;background:repea
     if(!confirm('Clear all lessons and shift checkoffs on this device?'))return;
     done={};sdata={};save('overflow-training-done',done);save('overflow-training-shifts',sdata);
     location.reload();
+  });
+
+
+  // ===== drink guide =====
+  var C={espresso:['#4A2A1A','Espresso'],crema:['#B9824A','Crema'],milk:['#F1E3CB','Steamed milk'],foam:['#FFFDF6','Foam'],
+    water:['#CFE4EC','Water'],coffee:['#5A3520','Drip coffee'],coldbrew:['#3E2414','Cold brew'],choc:['#5C3317','Chocolate'],
+    syrup:['#D9A441','Syrup'],tea:['#C98A3E','Tea'],matcha:['#8FAE4C','Matcha'],chai:['#C39A6B','Chai'],
+    coldmilk:['#F6EEDF','Cold milk'],coldfoam:['#FFFFFF','Cold foam'],cream:['#F7E7C6','Ice cream']};
+  var uid=0;
+  var CUPS={
+    hot:{d:'M18 22 L102 22 L92 132 L28 132 Z',top:22,bot:132},
+    iced:{d:'M16 18 L104 18 L94 132 L26 132 Z',top:18,bot:132},
+    glass:{d:'M36 62 L84 62 L82 132 L38 132 Z',top:62,bot:132},
+    demi:{d:'M38 84 L82 84 L78 128 Q60 134 42 128 Z',top:84,bot:131,handle:'M81 92 Q96 94 94 106 Q92 116 79 116'},
+    mug:{d:'M26 48 L94 48 L90 124 Q60 134 30 124 Z',top:48,bot:130,handle:'M93 60 Q112 64 110 84 Q108 104 90 106'}
+  };
+  function cupSVG(type,layers,o){
+    o=o||{};var c=CUPS[type],id='cl'+(uid++);
+    var fill=o.fill==null?0.93:o.fill, H=c.bot-c.top, y=c.bot, out='';
+    var total=layers.reduce(function(a,l){return a+l[1];},0);
+    layers.forEach(function(l){var h=H*fill*l[1]/total;y-=h;
+      out+='<rect x="0" y="'+y.toFixed(1)+'" width="120" height="'+(h+0.6).toFixed(1)+'" fill="'+C[l[0]][0]+'"/>';});
+    if(o.ice){var cubes=[[30,40],[56,34],[78,44],[40,64],[66,62],[30,88],[58,90],[80,80]];
+      cubes.forEach(function(p){out+='<rect x="'+p[0]+'" y="'+p[1]+'" width="17" height="17" rx="3" fill="#fff" fill-opacity=".42" stroke="#fff" stroke-opacity=".8"/>';});}
+    if(o.scoop){out+='<circle cx="60" cy="'+(c.bot-26)+'" r="22" fill="'+C.cream[0]+'"/>';
+      out+='<path d="M40 '+(c.bot-30)+' Q60 '+(c.bot-14)+' 80 '+(c.bot-30)+' L80 '+(c.bot-22)+' Q60 '+(c.bot-6)+' 40 '+(c.bot-22)+'Z" fill="'+C[o.scoop][0]+'" opacity=".9"/>';}
+    if(o.art){var ty=c.bot-H*fill+3;out+='<path d="M60 '+(ty+3)+' c-6 -6 -14 0 -7 6 l7 6 l7 -6 c7 -6 -1 -12 -7 -6z" fill="'+C.milk[0]+'" stroke="#B9824A" stroke-width="1.2" transform="translate(0,0)"/>';}
+    var svg='<svg viewBox="0 0 120 142" role="img" aria-hidden="true"><defs><clipPath id="'+id+'"><path d="'+c.d+'"/></clipPath></defs>';
+    if(o.straw)svg+='<path d="M70 4 L62 120" stroke="#742733" stroke-width="5" stroke-linecap="round"/>';
+    svg+='<g clip-path="url(#'+id+')">'+out+'</g>';
+    svg+='<path d="'+c.d+'" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" '+(type==='iced'?'stroke-opacity=".55"':'')+'/>';
+    if(c.handle)svg+='<path d="'+c.handle+'" fill="none" stroke="currentColor" stroke-width="2.4"/>';
+    if(o.scale){svg=svg.replace('<defs>','<g transform="translate(60 136) scale('+o.scale+') translate(-60 -136)"><defs>');svg+='</g>';}
+    return svg+'</svg>';
+  }
+  var G={
+    small:[
+      ['Espresso','One size','demi',[['espresso',8],['crema',2]],{fill:.55},'A straight double shot.'],
+      ['Macchiato','One size','demi',[['espresso',6],['crema',1],['foam',3]],{fill:.75},'Espresso marked with a spoonful of foam.'],
+      ['Cortado','One size','glass',[['espresso',45],['milk',45],['foam',10]],{fill:.9},'Espresso and about the same amount of steamed milk.'],
+      ['Cappuccino','One size','mug',[['espresso',28],['milk',32],['foam',40]],{fill:.95},'Less milk, more airy foam than a latte.']
+    ],
+    hot:[
+      ['Latte','8 · 12 · 16 oz','hot',[['espresso',17],['milk',71],['foam',12]],{art:1},'Espresso, lots of steamed milk, thin foam.'],
+      ['Flavored latte','8 · 12 · 16 oz','hot',[['syrup',6],['espresso',16],['milk',66],['foam',12]],{art:1},'Syrup first, then the latte. Bee Sting, Sugar & Spice, vanilla and more.'],
+      ['Mocha','8 · 12 · 16 oz','hot',[['choc',10],['espresso',16],['milk',62],['foam',12]],{art:1},'A latte with chocolate.'],
+      ['Americano','8 · 12 · 16 oz','hot',[['water',76],['espresso',19],['crema',5]],{},'Water first, then espresso on top.'],
+      ['Drip','8 · 12 · 16 oz','hot',[['coffee',100]],{fill:.9},'Dos Manos or Pura Vida.'],
+      ['Hot tea','8 · 12 · 16 oz','hot',[['tea',100]],{fill:.9},'Jasmine Pearl loose-leaf.'],
+      ['London Fog','8 · 12 · 16 oz','hot',[['syrup',5],['tea',38],['milk',45],['foam',12]],{},'Earl Grey (double), vanilla, steamed milk.'],
+      ['Chai Latte','8 · 12 · 16 oz','hot',[['chai',35],['milk',53],['foam',12]],{},'Spiced black tea with steamed milk.'],
+      ['Matcha Latte','8 · 12 · 16 oz','hot',[['matcha',28],['milk',60],['foam',12]],{},'Unsweetened ceremonial matcha with milk.'],
+      ['Hot Chocolate','8 · 12 · 16 oz','hot',[['choc',15],['milk',73],['foam',12]],{},'Chocolate and steamed milk.'],
+      ['Kids Steamer','8 · 12 · 16 oz','hot',[['syrup',5],['milk',80],['foam',15]],{},'Steamed milk at kids’ temp, flavor optional.']
+    ],
+    iced:[
+      ['Iced Latte','12 · 16 · 24 oz','iced',[['coldmilk',72],['espresso',28]],{ice:1,straw:1},'Milk and ice with espresso. 24 oz gets a quad.'],
+      ['Iced flavored latte','12 · 16 · 24 oz','iced',[['syrup',7],['coldmilk',66],['espresso',27]],{ice:1,straw:1},'Syrup, milk, ice and espresso.'],
+      ['Cold Brew','12 · 16 · 24 oz','iced',[['coldbrew',100]],{ice:1,straw:1},'Steeped 24 hours, served over ice.'],
+      ['Cold brew + cold foam','12 · 16 · 24 oz','iced',[['coldbrew',78],['coldfoam',22]],{ice:1,straw:1},'Cold foam spooned on top.'],
+      ['Iced Americano','12 · 16 · 24 oz','iced',[['water',75],['espresso',25]],{ice:1,straw:1},'Water and ice, espresso on top.'],
+      ['Iced tea','12 · 16 · 24 oz','iced',[['tea',100]],{ice:1,straw:1},'Double-strength tea over ice.'],
+      ['Iced Matcha','12 · 16 · 24 oz','iced',[['coldmilk',70],['matcha',30]],{ice:1,straw:1},'Milk and ice with matcha.'],
+      ['Iced Chai','12 · 16 · 24 oz','iced',[['coldmilk',55],['chai',45]],{ice:1,straw:1},'Chai and milk over ice.']
+    ],
+    treats:[
+      ['Affogato','Treat','glass',[['espresso',100]],{fill:.22,scoop:'espresso'},'A shot of espresso poured over ice cream.'],
+      ['Matchagato','Treat','glass',[['matcha',100]],{fill:.22,scoop:'matcha'},'Matcha poured over ice cream.']
+    ]
+  };
+  var used={};
+  Object.keys(G).forEach(function(k){
+    var box=document.querySelector('[data-group="'+k+'"]');
+    G[k].forEach(function(d){
+      d[3].forEach(function(l){used[l[0]]=1;});if(d[4].scoop)used.cream=1;
+      var el=document.createElement('div');el.className='drink';
+      el.innerHTML=cupSVG(d[2],d[3],d[4])+'<span class="sz">'+d[1]+'</span>';
+      var b=document.createElement('b');b.textContent=d[0];var sm=document.createElement('small');sm.textContent=d[5];
+      el.appendChild(b);el.appendChild(sm);box.appendChild(el);
+    });
+  });
+  var lg=document.getElementById('legend');
+  Object.keys(C).forEach(function(k){if(!used[k])return;var li=document.createElement('li');
+    li.innerHTML='<i style="background:'+C[k][0]+'"></i>';li.appendChild(document.createTextNode(C[k][1]));lg.appendChild(li);});
+  [['sizes-hot','hot',[[8,.74,'Double'],[12,.87,'Double'],[16,1,'Double']],[['espresso',17],['milk',71],['foam',12]],{}],
+   ['sizes-iced','iced',[[12,.72,'Double'],[16,.85,'Double'],[24,1,'Quad']],[['coldmilk',72],['espresso',28]],{ice:1,straw:1}]
+  ].forEach(function(r){
+    var box=document.getElementById(r[0]);
+    r[2].forEach(function(z){var f=document.createElement('figure');var o=Object.assign({scale:z[1]},r[4]);
+      f.innerHTML=cupSVG(r[1],r[3],o)+'<figcaption>'+z[0]+' oz<span>'+z[2]+' shot</span></figcaption>';box.appendChild(f);});
   });
 
   // active nav
